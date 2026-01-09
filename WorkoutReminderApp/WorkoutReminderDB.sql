@@ -1,0 +1,6 @@
+CREATE TABLE Workouts (
+    Id SERIAL PRIMARY KEY,
+    Type VARCHAR(50) NOT NULL,
+    Duration INTERVAL NOT NULL,
+    Date DATE NOT NULL
+);

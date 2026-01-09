@@ -1,0 +1,128 @@
+﻿<Window x:Class="WorkoutReminderApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WorkoutReminderApp"
+        mc:Ignorable="d"
+        Title="Workout Reminder App" Height="450" Width="800"
+        Background="#1E1E1E" Foreground="White" WindowStyle="None" AllowsTransparency="True">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Кнопка выхода -->
+        <Button x:Name="ExitButton" Content="Выход" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,1,135,0" Width="100" Height="30" Background="#FF4500" Foreground="White" BorderBrush="Black" FontWeight="Bold" Click="ExitButton_Click"/>
+
+        <!-- Время -->
+        <TextBlock x:Name="TimeTextBlock" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="120,10,10,10" FontSize="16" FontWeight="Bold" Foreground="#FFA500"/>
+
+        <TabControl Grid.Row="1" Background="#2E2E2E" BorderBrush="#FFA500">
+            <!-- Вкладка для напоминаний о тренировках -->
+            <TabItem Header="Тренировки" Background="#2E2E2E" Foreground="White">
+                <StackPanel>
+                    <TextBlock Text="Добавить новую тренировку" FontWeight="Bold" Margin="10" FontSize="18" Foreground="#FFA500"/>
+                    <StackPanel Orientation="Horizontal" Margin="10">
+                        <TextBlock Text="Дата:" Width="100" FontWeight="Bold"/>
+                        <DatePicker x:Name="WorkoutDatePicker" Background="White" Foreground="Black" BorderBrush="#FFA500" BorderThickness="2"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="10">
+                        <TextBlock Text="Тип тренировки:" Width="100" FontWeight="Bold"/>
+                        <ComboBox x:Name="WorkoutTypeComboBox" Width="200" Background="White" Foreground="Black" BorderBrush="#FFA500" BorderThickness="2">
+                            <ComboBoxItem Content="Кардио"/>
+                            <ComboBoxItem Content="Силовая тренировка"/>
+                            <ComboBoxItem Content="Растяжка"/>
+                            <ComboBoxItem Content="Йога"/>
+                        </ComboBox>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="10">
+                        <TextBlock Text="Продолжительность (чч:мм):" Width="200" FontWeight="Bold"/>
+                        <TextBox x:Name="WorkoutDurationTextBox" Width="100" Background="White" Foreground="Black" BorderBrush="#FFA500" BorderThickness="2"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="10">
+                        <Button Content="Добавить тренировку" Width="150" Background="#FFA500" Foreground="White" BorderBrush="Black" FontWeight="Bold" Click="AddWorkout_Click"/>
+                        <Button Content="Удалить выбранную тренировку" Width="200" Margin="10,0,0,0" Background="#FF4500" Foreground="White" BorderBrush="Black" FontWeight="Bold" Click="DeleteWorkout_Click"/>
+                    </StackPanel>
+                    <ListBox x:Name="WorkoutListBox" Margin="10" Background="#2E2E2E" Foreground="White" BorderBrush="#FFA500" BorderThickness="2"/>
+                </StackPanel>
+            </TabItem>
+
+            <!-- Вкладка для записей веса -->
+            <TabItem Header="Записи веса" Background="#2E2E2E" Foreground="White">
+                <StackPanel>
+                    <TextBlock Text="Добавить новую запись веса" FontWeight="Bold" Margin="10" FontSize="18" Foreground="#FFA500"/>
+                    <StackPanel Orientation="Horizontal" Margin="10">
+                        <TextBlock Text="Дата:" Width="100" FontWeight="Bold"/>
+                        <DatePicker x:Name="WeightDatePicker" Background="White" Foreground="Black" BorderBrush="#FFA500" BorderThickness="2"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="10">
+                        <TextBlock Text="Вес:" Width="100" FontWeight="Bold"/>
+                        <TextBox x:Name="WeightTextBox" Width="200" Background="White" Foreground="Black" BorderBrush="#FFA500" BorderThickness="2"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="10">
+                        <Button Content="Добавить запись веса" Width="150" Background="#FFA500" Foreground="White" BorderBrush="Black" FontWeight="Bold" Click="AddWeight_Click"/>
+                        <Button Content="Удалить выбранную запись веса" Width="200" Margin="10,0,0,0" Background="#FF4500" Foreground="White" BorderBrush="Black" FontWeight="Bold" Click="DeleteWeight_Click"/>
+                    </StackPanel>
+                    <ListBox x:Name="WeightListBox" Margin="10" Background="#2E2E2E" Foreground="White" BorderBrush="#FFA500" BorderThickness="2"/>
+                </StackPanel>
+            </TabItem>
+
+            <!-- Вкладка для активности -->
+            <TabItem Header="Активность" Background="#2E2E2E" Foreground="White">
+                <StackPanel>
+                    <TextBlock Text="Добавить новую активность" FontWeight="Bold" Margin="10" FontSize="18" Foreground="#FFA500"/>
+                    <StackPanel Orientation="Horizontal" Margin="10">
+                        <TextBlock Text="Дата:" Width="100" FontWeight="Bold"/>
+                        <DatePicker x:Name="ActivityDatePicker" Background="White" Foreground="Black" BorderBrush="#FFA500" BorderThickness="2"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="10">
+                        <TextBlock Text="Тип активности:" Width="120" FontWeight="Bold"/>
+                        <ComboBox x:Name="ActivityTypeComboBox" Width="200" Background="White" Foreground="Black" BorderBrush="#FFA500" BorderThickness="2">
+                            <ComboBoxItem Content="Прогулка"/>
+                            <ComboBoxItem Content="Бег"/>
+                            <ComboBoxItem Content="Велосипед"/>
+                            <ComboBoxItem Content="Плавание"/>
+                        </ComboBox>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="10">
+                        <TextBlock Text="Продолжительность (чч:мм):" Width="196" FontWeight="Bold"/>
+                        <TextBox x:Name="ActivityDurationTextBox" Width="100" Background="White" Foreground="Black" BorderBrush="#FFA500" BorderThickness="2"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="10">
+                        <Button Content="Добавить активность" Width="150" Background="#FFA500" Foreground="White" BorderBrush="Black" FontWeight="Bold" Click="AddActivity_Click"/>
+                        <Button Content="Удалить выбранную активность" Width="200" Margin="10,0,0,0" Background="#FF4500" Foreground="White" BorderBrush="Black" FontWeight="Bold" Click="DeleteActivity_Click"/>
+                    </StackPanel>
+                    <ListBox x:Name="ActivityListBox" Margin="10" Background="#2E2E2E" Foreground="White" BorderBrush="#FFA500" BorderThickness="2"/>
+                </StackPanel>
+            </TabItem>
+
+            <!-- Вкладка для напоминаний -->
+            <TabItem Header="Напоминания" Background="#2E2E2E" Foreground="White">
+                <StackPanel>
+                    <TextBlock Text="Добавить новое напоминание" FontWeight="Bold" Margin="10" FontSize="18" Foreground="#FFA500"/>
+                    <StackPanel Orientation="Horizontal" Margin="10">
+                        <TextBlock Text="Дата:" Width="100" FontWeight="Bold"/>
+                        <DatePicker x:Name="ReminderDatePicker" Background="White" Foreground="Black" BorderBrush="#FFA500" BorderThickness="2"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="10">
+                        <TextBlock Text="Текст напоминания:" Width="150" FontWeight="Bold"/>
+                        <TextBox x:Name="ReminderTextBox" Width="200" Background="White" Foreground="Black" BorderBrush="#FFA500" BorderThickness="2"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="10">
+                        <Button Content="Добавить напоминание" Width="150" Background="#FFA500" Foreground="White" BorderBrush="Black" FontWeight="Bold" Click="AddReminder_Click"/>
+                        <Button Content="Удалить выбранное напоминание" Width="200" Margin="10,0,0,0" Background="#FF4500" Foreground="White" BorderBrush="Black" FontWeight="Bold" Click="DeleteReminder_Click"/>
+                    </StackPanel>
+                    <ListBox x:Name="ReminderListBox" Margin="10" Background="#2E2E2E" Foreground="White" BorderBrush="#FFA500" BorderThickness="2"/>
+                </StackPanel>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</Window>
+
+
+
+
+
